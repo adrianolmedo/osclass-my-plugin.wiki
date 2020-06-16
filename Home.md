@@ -1,4 +1,4 @@
 ## Documentation, tips and tricks:
 
-* [Make a plugin in Osclass](#)
-* [Implement a DataTable in Osclass](https://drive.google.com/open?id=1WFMFY0WvsUrCrosdaqMYl8k1UdrRKl-x "my_plugin.zip")
+* [Make a plugin in Osclass](https://github.com/adrianolmedo/osclass-my-plugin/wiki/Make-a-plugin-in-Osclass)
+* [Implement a DataTable in Osclass](https://github.com/adrianolmedo/osclass-my-plugin/wiki/Implement-a-DataTable-in-Osclass)
