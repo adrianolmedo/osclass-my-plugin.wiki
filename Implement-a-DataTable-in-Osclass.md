@@ -2,7 +2,7 @@ A DataTable in Osclass is a dynamic table to view records from the administratio
 
 Osclass has several DataTable, for example: in Manage Plugins it shows a DataTable of all the plugins uploaded to the system, Manage Listings is another DataTable where the ads are shown, it includes pagination and filtered search.
 
-This tutorial is an extension of  [Make a plugin in Osclass](https://github.com/adrianolmedo/osclass-my-plugin/wiki/Make-a-plugin-in-Osclass), which involves using your own DataTable; so that it starts working depending on the following files:
+This tutorial is an extension of  [Make a plugin in Osclass](https://github.com/adrianolmedo/osclass-my-plugin), which involves using your own DataTable; so that it starts working depending on the following files:
 
 - model/MyPlugin.php (model)
 
@@ -12,7 +12,7 @@ This tutorial is an extension of  [Make a plugin in Osclass](https://github.com/
 
 - views/admin/crud.php
 
-#### model/MyPlugin.php
+**model/MyPlugin.php**
 
 In this file there are two methods that you have to pay attention to:  `public function registers($params)`  and  `public function registersTotal()`  are the only ones that will be used to build or filter the type of query with which the DataTable will be filled in and its respective pagination .
 
@@ -133,7 +133,7 @@ public function registersTotal()
 }
 ```
 
-#### classes/datatables/CrudDataTable.php
+**classes/datatables/CrudDataTable.php:**
 
 It works as one more library, in which the CrudDataTable class inherits functionalities from another mother library called DataTable.
 
@@ -151,7 +151,7 @@ It works as one more library, in which the CrudDataTable class inherits function
         }
 ```
 
--- Method that captures the data of the search/paging parameters filtered in the URL [classes/datatables/CrudDataTable]:
+**-- Method that captures the data of the search/paging parameters filtered in the URL[classes/datatables/CrudDataTable]:**
 
 ```php
         /**
@@ -193,7 +193,7 @@ It works as one more library, in which the CrudDataTable class inherits function
         }
 ```
 
--- Header [classes/datatables/CrudDataTable.php]:
+**-- Header [classes/datatables/CrudDataTable.php]:**
 
 ```php
         private function addTableHeader()
@@ -211,7 +211,7 @@ It works as one more library, in which the CrudDataTable class inherits function
 
 ![DateTable header](https://bitbucket.org/repo/a8a5g7/images/611307006-osclass-datatable-header.png)
 
--- Table content processing [classes/datatables/CrudDataTable.php]:
+**-- Table content processing [classes/datatables/CrudDataTable.php]:**
 
 ```php
         private function processData($registers)
@@ -322,7 +322,7 @@ osc_add_filter('more_actions_manage_registers', 'custom_register_add_more_action
 
 ![Osclass DataTable options more](https://bitbucket.org/repo/a8a5g7/images/1582168925-osclass-datatable-options-more.png "Osclass DataTable options more")
 
-#### controller/admin/crud.php
+**controller/admin/crud.php:**
 
 This file has a  `public function doModel()`  method that with  _switch_ operates all the actions of the CRUD that would come from the requests of the forms in the view (views/admin/crud.php). But there is a case that attention should be paid and it is in which the DataTable variables are processed and sent to the respective view.
 
@@ -386,9 +386,9 @@ default:
     break;
 ```
 
-#### views/admin/crud.php
+**views/admin/crud.php:**
 
--- DataTable variables [views/admin/crud.php]:
+**-- DataTable variables [views/admin/crud.php]:**
 
 ```php
 <?php
@@ -405,7 +405,7 @@ $rows           = $aData['aRows'];
 
 The view receives the variables from the controller to help arm the DataTable.
 
--- DataTable [views/admin/crud.php]:
+**-- DataTable [views/admin/crud.php]:**
 
 ```php
 <!-- DataTable -->
@@ -464,7 +464,7 @@ The view receives the variables from the controller to help arm the DataTable.
 
 In essence that would be the DataTable, without its Toolbar (I have omitted it here, but it is complete in the download files).
 
--- Pagination of the DataTable [views/admin/crud.php]:
+**-- Pagination of the DataTable [views/admin/crud.php]:**
 
 ```php
 <!-- DataTable pagination -->
